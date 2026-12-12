@@ -41,6 +41,8 @@ export default async (request) => {
       })
     });
 
+    console.log("OpenAI status:", ai.status);
+console.log("OpenAI response:", JSON.stringify(data));
     const data = await ai.json();
     if (!ai.ok) {
       const message = data?.error?.message || "AI қызметінен қате келді.";
