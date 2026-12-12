@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fizika AI — деңгейлік тапсырмалар</title>
+<style>
+:root{--ink:#14213d;--muted:#71809b;--blue:#365cf5;--blue2:#7592ff;--teal:#27c5c9;--bg:#f4f6fc;--line:#e7ebf4;--white:#fff;--green:#13875d;--red:#d9485f;--shadow:0 18px 45px rgba(24,43,92,.08);--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#e8edff 0,transparent 34%),linear-gradient(180deg,#f8f9fe 0%,#f1f5fb 100%);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.6}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#101a36 0%,#1a3974 58%,#365cf5 100%);color:white;padding:25px max(20px,calc((100% - 1160px)/2)) 40px}
+header:before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;right:-110px;top:-240px;background:#ffffff10;border:1px solid #ffffff18}
+header:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:260px;bottom:-230px;border:1px solid #ffffff22}
+.brand{position:relative;z-index:1;font-weight:900;letter-spacing:1.3px;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"⚛";display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#ffffff1c;font-size:23px}
+.hero{position:relative;z-index:1;max-width:1160px;margin:32px auto 8px}
+.hero .eyebrow{display:inline-block;color:#c8d8ff!important;background:#ffffff16;border:1px solid #ffffff28;padding:6px 11px;border-radius:99px}
+.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.08;letter-spacing:-1.6px;max-width:790px;margin:17px 0 14px}
+.hero p{max-width:700px;color:#dce7ff;font-size:16px;margin:0}
+nav{position:relative;z-index:2;display:flex;gap:9px;flex-wrap:wrap;max-width:1160px;margin:28px auto 0}
+.navbtn{border:1px solid #ffffff35;background:#ffffff12;color:#f1f5ff;padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:700;transition:.2s}
+.navbtn.active,.navbtn:hover{background:white;color:#1b3977;box-shadow:0 7px 20px #08163835}
+main{max-width:1160px;margin:32px auto;padding:0 20px 70px}
+.page{display:none;animation:appear .25s ease}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 10px;letter-spacing:-.4px}
+.muted{color:var(--muted)}.eyebrow{color:var(--blue);font-weight:850;font-size:11px;letter-spacing:1.35px;text-transform:uppercase}
+.stat{font-size:35px;font-weight:900;color:#1c3470;letter-spacing:-1px;margin-top:5px}
+.grid>.card{position:relative;overflow:hidden;min-height:152px}
+.grid>.card:after{content:"";position:absolute;width:105px;height:105px;border-radius:50%;right:-36px;bottom:-52px;background:linear-gradient(135deg,#edf1ff,#d9f9fa)}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.topic{border:1px solid var(--line);border-radius:16px;padding:16px;background:white;cursor:pointer;text-align:left;color:var(--ink);transition:.2s}
+.topic:hover{transform:translateY(-2px);border-color:#aabaff;box-shadow:0 9px 22px #365cf515}
+.topic.selected{border:2px solid var(--blue);background:linear-gradient(135deg,#f0f4ff,#f0fcff);box-shadow:0 8px 20px #365cf515}
+.topic strong{display:block;font-size:15px;margin-bottom:3px}
+.btn{background:linear-gradient(105deg,#365cf5,#6481ff);color:white;border:0;border-radius:13px;padding:13px 20px;font-weight:800;cursor:pointer;box-shadow:0 8px 19px #365cf52b;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px #365cf538}
+.btn.secondary{background:#edf1ff;color:#3153ca;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;padding:13px 14px;border:1px solid #dce3f0;border-radius:12px;font:inherit;margin:7px 0 15px;background:#fbfcff;color:var(--ink);outline:none;transition:.2s}
+input:focus,select:focus{border-color:#8199ff;box-shadow:0 0 0 4px #365cf516;background:white}
+label{font-weight:750;font-size:14px}
+.level{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:850;letter-spacing:.2px}
+.a{background:#e1f7ed;color:#08774b}.b{background:#fff2d5;color:#986000}.c{background:#e7edff;color:#3153c8}
+.progress{height:10px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:15px 0 22px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#365cf5,#27c5c9);width:0;transition:width .35s;border-radius:20px}
+.option{display:block;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:10px 0;cursor:pointer;background:white;transition:.18s}
+.option:hover{border-color:#9badff;background:#f8faff}
+.option input{width:auto;margin:0 10px 0 0;accent-color:var(--blue)}
+.option.correct{border-color:#75d5aa;background:#effbf5;color:#126b48}
+.option.wrong{border-color:#efa3af;background:#fff3f5;color:#a52d42}
+.feedback{padding:15px 17px;border-radius:14px;margin:14px 0;font-weight:600}
+.feedback.good{background:#edfbf4;color:#126b48;border:1px solid #c9f1dc}
+.feedback.bad{background:#fff6ed;color:#93480f;border:1px solid #ffe0c2}
+.result-number{font-size:52px;font-weight:950;color:var(--blue);letter-spacing:-2px}
+.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.small{font-size:13px}.footer{text-align:center;color:#8591a8;padding:28px 16px;border-top:1px solid var(--line);background:#ffffffa8}
+#learn .card{padding:clamp(20px,4vw,32px)}#questionText{font-size:21px;line-height:1.45;margin:14px 0 18px}
+#about ol,#about ul{padding-left:22px}#about li{padding:5px 0}
+
+/* Мұғалім панелі */
+.teacher-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0}
+.teacher-toolbar>div{min-width:180px;flex:1}
+.teacher-toolbar label{display:block}
+.teacher-toolbar select{margin-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:white}
+.teacher-table{width:100%;border-collapse:collapse;min-width:720px}
+.teacher-table th,.teacher-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+.teacher-table th{background:#f5f7ff;color:#53627e;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.teacher-table tr:last-child td{border-bottom:0}
+.teacher-table tbody tr:hover{background:#f8faff}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.metric{background:linear-gradient(145deg,#fff,#f5f7ff);border:1px solid var(--line);border-radius:17px;padding:18px}
+.metric .num{font-size:28px;font-weight:900;color:#2446b5}
+.bar-list{display:grid;gap:13px;margin-top:14px}
+.bar-item{display:grid;grid-template-columns:160px 1fr 48px;gap:12px;align-items:center;font-size:13px}
+.bar-track{height:11px;background:#edf0f7;border-radius:20px;overflow:hidden}
+.bar-track span{display:block;height:100%;background:linear-gradient(90deg,#365cf5,#27c5c9);border-radius:20px}
+.empty-state{padding:30px;text-align:center;color:var(--muted)}
+.teacher-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.metric-row{grid-template-columns:repeat(2,1fr)}.bar-item{grid-template-columns:110px 1fr 40px;gap:8px}}
+
+@media(max-width:760px){.grid{grid-template-columns:1fr}.topic-grid{grid-template-columns:1fr}header{padding:22px 18px 32px}.hero{margin-top:25px}.hero h1{letter-spacing:-.8px}nav{margin-top:22px}main{padding:0 14px 50px;margin-top:22px}.card{padding:19px;border-radius:18px}.navbtn{flex:1;min-width:calc(50% - 8px)}}
+
+/* Жеке кабинет, марапаттар және физика көмекшісі */
+.feature-hero{background:linear-gradient(120deg,#172554,#3158cf 62%,#12a9b7);color:#fff;border-radius:24px;padding:26px;box-shadow:0 16px 40px #1e3a8a25}
+.feature-hero h2{color:#fff;margin:6px 0}.feature-hero p{color:#e0eaff;max-width:680px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.assistant-chat{background:#f7f9ff;border:1px solid var(--line);border-radius:18px;padding:16px;min-height:180px;max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.chat-bubble{padding:12px 14px;border-radius:15px;max-width:92%;line-height:1.55;font-size:14px;white-space:pre-wrap}
+.chat-bubble.bot{background:white;border:1px solid var(--line);align-self:flex-start}
+.chat-bubble.user{background:#e8efff;color:#1d3b8c;align-self:flex-end}
+.assistant-form{display:flex;gap:10px;margin-top:12px}
+.assistant-form input{flex:1;min-width:0;margin:0}
+.quick-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick-prompts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;color:#3152a8;font-size:12px;cursor:pointer}
+.profile-head{display:flex;align-items:center;gap:16px}
+.avatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#355cf5,#16b8bc);display:grid;place-items:center;color:white;font-size:26px;font-weight:900;flex-shrink:0}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.profile-stat{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.profile-stat strong{display:block;font-size:25px;color:#2446b5}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.achievement{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fff;text-align:center}
+.achievement .medal{font-size:27px;margin-bottom:6px}
+.achievement.locked{opacity:.42;filter:grayscale(1);background:#f6f7fa}
+.achievement strong{display:block;font-size:13px}.achievement small{color:var(--muted);font-size:11px}
+.profile-topic{display:flex;align-items:center;gap:10px;margin:11px 0;font-size:13px}
+.profile-topic>span:first-child{width:175px;flex-shrink:0}
+@media(max-width:760px){.feature-grid{grid-template-columns:1fr}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-topic>span:first-child{width:125px}.assistant-form{flex-direction:column}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FIZIKA AI <span style="font-size:10px;opacity:.72;letter-spacing:1.4px">LEARNING STUDIO</span></div>
+  <section class="hero">
+    <div class="eyebrow" style="color:#93c5fd">ЖЕКЕ ОҚУ ТРАЕКТОРИЯСЫ</div>
+    <h1>Физиканы өз деңгейіңде меңгер</h1>
+    <p>Жеке оқу траекториясы · Деңгейлік есептер · Нәтижені талдау. Біліміңді тексеріп, өз қарқыныңмен алға жылжы.</p>
+  </section>
+  <nav>
+    <button class="navbtn active" data-page="home">Басты бет</button>
+    <button class="navbtn" data-page="learn">Тапсырмалар</button>
+    <button class="navbtn" data-page="results">Нәтижелер</button>
+    <button class="navbtn" data-page="profile">Жеке кабинет</button>
+    <button class="navbtn" data-page="assistant">AI көмекші</button>
+    <button class="navbtn" data-page="teacher">Мұғалім панелі</button>
+    <button class="navbtn" data-page="about">Жоба туралы</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="grid">
+    <div class="card"><div class="eyebrow">Оқу мақсаты</div><div class="stat">3 деңгей</div><p class="muted">А — базалық, В — орта, С — жоғары деңгей.</p></div>
+    <div class="card"><div class="eyebrow">Жеке тәсіл</div><div class="stat">∞</div><p class="muted">Жауаптарыңа қарай келесі тапсырманың күрделілігі өзгереді.</p></div>
+    <div class="card"><div class="eyebrow">Кері байланыс</div><div class="stat">100%</div><p class="muted">Әр жауаптан кейін түсіндірме мен нәтиже көрсетіледі.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="eyebrow">Жұмысты бастау</div><h2>Өзің туралы ақпарат енгіз</h2>
+    <div style="max-width:520px">
+      <label for="studentName">Оқушының аты-жөні</label><input id="studentName" placeholder="Мысалы: Айдана Нұрланқызы">
+      <label for="grade">Сынып</label><select id="grade"><option>7-сынып</option><option>8-сынып</option><option selected>9-сынып</option><option>10-сынып</option><option>11-сынып</option></select>
+      <label>Физика бөлімін таңда</label>
+      <div class="topic-grid" id="homeTopics">
+        <button class="topic selected" data-topic="mechanics"><strong>⚙ Механика</strong><span class="small muted">Қозғалыс, күш, энергия</span></button>
+        <button class="topic" data-topic="electric"><strong>⚡ Электр құбылыстары</strong><span class="small muted">Ток, кернеу, кедергі</span></button>
+        <button class="topic" data-topic="waves"><strong>〰 Тербелістер мен толқындар</strong><span class="small muted">Период, жиілік, толқын</span></button>
+        <button class="topic" data-topic="optics"><strong>🔎 Оптика</strong><span class="small muted">Жарық, шағылу, сыну</span></button>
+      </div>
+      <p style="margin-top:18px"><button class="btn" id="startBtn">Диагностиканы бастау →</button></p>
+      <p class="small muted">Дұрыс жауап берсең — келесі есеп күрделенеді; қате жауап берсең — келесі есеп жеңілдейді.</p>
+    </div>
+  </div>
+</section>
+
+<section id="learn" class="page">
+  <div class="row"><div><div class="eyebrow">Жеке оқу траекториясы</div><h2 id="quizTitle">Физика тапсырмалары</h2><p class="muted" id="studentLine"></p></div><span id="levelBadge" class="level a">А деңгейі</span></div>
+  <div class="card">
+    <div class="row"><strong id="stepLabel">1-сұрақ</strong><span class="small muted" id="scoreLabel">Ұпай: 0</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <h3 id="questionText">Сұрақ осында көрсетіледі</h3>
+    <div id="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="row"><span class="small muted" id="hintText">Дұрыс жауапты таңда.</span><button class="btn" id="checkBtn">Жауапты тексеру</button><button class="btn hidden" id="nextBtn">Келесі тапсырма →</button></div>
+  </div>
+  <p class="small muted">Ескерту: тапсырмалар оқу мақсаттарына сай алдын ала дайындалған. Деңгей жауаптардың дұрыстығына қарай бейімделеді.</p>
+</section>
+
+<section id="results" class="page">
+  <div class="eyebrow">Оқу жетістігі</div><h2>Нәтижелер тақтасы</h2>
+  <div class="grid">
+    <div class="card"><div class="muted small">Соңғы нәтиже</div><div class="stat" id="lastScore">—</div></div>
+    <div class="card"><div class="muted small">Дұрыс жауаптар</div><div class="stat" id="lastCorrect">—</div></div>
+    <div class="card"><div class="muted small">Ұсынылған деңгей</div><div class="stat" id="lastLevel">—</div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Жеке ұсыныс</h3><p id="recommendation" class="muted">Тестті аяқтағаннан кейін ұсыныс осында шығады.</p><button class="btn secondary" id="againBtn">Қайта тест тапсыру</button></div>
+  <div class="card" style="margin-top:18px"><h3>Сақталған нәтижелер</h3><div id="history" class="muted">Әзірге нәтиже жоқ.</div><button class="btn secondary" id="clearHistory" style="margin-top:12px">Тарихты тазалау</button></div>
+</section>
+
+
+
+<section id="profile" class="page">
+  <div class="feature-hero">
+    <div class="eyebrow" style="color:#c7d8ff">ОҚУШЫНЫҢ ЖЕКЕ КАБИНЕТІ</div>
+    <div class="profile-head"><div class="avatar" id="profileAvatar">О</div><div><h2 id="profileName">Оқушы</h2><p id="profileGrade">Сынып көрсетілмеген</p></div></div>
+    <p>Оқу жетістіктеріңді бақыла, нәтижелеріңді салыстыр және келесі мақсатыңды белгіле.</p>
+  </div>
+  <div class="profile-stats">
+    <div class="profile-stat"><span class="small muted">Тапсырылған тест</span><strong id="profileTests">0</strong></div>
+    <div class="profile-stat"><span class="small muted">Орташа нәтиже</span><strong id="profileAverage">0%</strong></div>
+    <div class="profile-stat"><span class="small muted">Жалпы ұпай</span><strong id="profilePoints">0</strong></div>
+  </div>
+  <div class="feature-grid">
+    <div class="card"><div class="eyebrow">ЖЕКЕ ПРОГРЕСС</div><h3>Тақырыптар бойынша нәтиже</h3><div id="profileTopics"><p class="muted">Нәтижең әзірге жоқ. Алдымен тапсырма орында.</p></div></div>
+    <div class="card"><div class="eyebrow">СОҢҒЫ НӘТИЖЕ</div><h3>Соңғы тапсырма</h3><div id="profileLatest"><p class="muted">Әзірге нәтиже тіркелмеген.</p></div><button class="btn secondary" style="margin-top:12px" onclick="showPage('learn')">Тапсырмаларға өту →</button></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="eyebrow">МОТИВАЦИЯ</div><h3>Менің марапаттарым</h3><p class="muted small">Белгілі бір жетістікке жеткен сайын жаңа белгі ашылады.</p><div class="achievement-grid" id="profileAchievements"></div></div>
+</section>
+
+<section id="assistant" class="page">
+  <div class="feature-hero">
+    <div class="eyebrow" style="color:#c7d8ff">SMART PHYSICS TUTOR</div>
+    <h2>AI-физика көмекшісі</h2>
+    <p>Физика сұрағыңды жаз. Көмекші негізгі формуланы, түсіндіруді және есепті шығару қадамдарын ұсынады.</p>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="row"><div><h3>Физика бойынша сұрақ қою</h3><p class="small muted">Мысалы: «Ньютонның екінші заңы» немесе «Массасы 2 кг денеге 10 Н күш әсер етеді, үдеуді тап».</p></div><span class="badge">Көмекші</span></div>
+    <div class="assistant-chat" id="assistantChat" aria-live="polite">
+      <div class="chat-bubble bot">Сәлем! Мен физика бойынша көмекшімін. Қандай тақырыпты түсіндірейін? Есептің шартын да жаза аласың.</div>
+    </div>
+    <form class="assistant-form" id="assistantForm"><input id="assistantInput" placeholder="Физика сұрағын осында жаз..." autocomplete="off"><button class="btn" type="submit">Жіберу →</button></form>
+    <div class="quick-prompts"><button type="button" data-prompt="Ньютонның екінші заңын түсіндір">Ньютон заңдары</button><button type="button" data-prompt="Ом заңын түсіндір">Ом заңы</button><button type="button" data-prompt="Толқын ұзындығы мен жиілік байланысы">Толқындар</button><button type="button" data-prompt="Линзаның формуласы">Оптика</button></div>
+    <p class="small muted" style="margin-bottom:0;margin-top:14px">Ескерту: бұл нұсқада көмекші физика білім базасы мен есеп үлгілеріне сүйенетін жергілікті алгоритммен жұмыс істейді. Сыртқы генеративті AI сервисіне қосылмаған.</p>
+  </div>
+</section>
+
+<section id="teacher" class="page">
+  <div class="row">
+    <div><div class="eyebrow">Оқу аналитикасы</div><h2>Мұғалімнің басқару панелі</h2>
+    <p class="muted">Оқушылардың нәтижелерін, тақырыптар бойынша үлгерімін және оқу деңгейін бақылау.</p></div>
+    <div class="teacher-actions"><button class="btn secondary" id="refreshTeacher">↻ Жаңарту</button><button class="btn" id="exportTeacher">Excel/CSV жүктеу ↓</button></div>
+  </div>
+  <div class="metric-row">
+    <div class="metric"><div class="eyebrow">Тапсыру саны</div><div class="num" id="tAttempts">0</div><div class="small muted">Сақталған нәтижелер</div></div>
+    <div class="metric"><div class="eyebrow">Орташа нәтиже</div><div class="num" id="tAverage">0%</div><div class="small muted">Барлық оқушы бойынша</div></div>
+    <div class="metric"><div class="eyebrow">Жоғары деңгей</div><div class="num" id="tHigh">0</div><div class="small muted">С деңгейін меңгергендер</div></div>
+    <div class="metric"><div class="eyebrow">Қолдау қажет</div><div class="num" id="tSupport">0</div><div class="small muted">50%-дан төмен нәтиже</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:18px">
+    <div class="card"><div class="eyebrow">Тақырыптар бойынша орташа нәтиже</div><h3>Үлгерім көрсеткіші</h3><div id="topicAnalytics" class="bar-list"><p class="muted">Әзірге дерек жоқ.</p></div></div>
+    <div class="card"><div class="eyebrow">Деңгейлік бөлініс</div><h3>Оқушылардың оқу деңгейі</h3><div id="levelAnalytics" class="bar-list"><p class="muted">Әзірге дерек жоқ.</p></div></div>
+  </div>
+  <div class="card">
+    <div class="row"><div><div class="eyebrow">Мониторинг</div><h3>Оқушылар нәтижелерінің тізімі</h3></div><span class="small muted" id="teacherCount">0 жазба</span></div>
+    <div class="teacher-toolbar">
+      <div><label for="filterGrade">Сынып бойынша</label><select id="filterGrade"><option value="">Барлық сынып</option><option>7-сынып</option><option>8-сынып</option><option>9-сынып</option><option>10-сынып</option><option>11-сынып</option></select></div>
+      <div><label for="filterTopic">Тақырып бойынша</label><select id="filterTopic"><option value="">Барлық бөлім</option><option>Механика</option><option>Электр құбылыстары</option><option>Тербелістер мен толқындар</option><option>Оптика</option></select></div>
+      <div><label for="filterLevel">Деңгей бойынша</label><select id="filterLevel"><option value="">Барлық деңгей</option><option>А деңгейі</option><option>В деңгейі</option><option>С деңгейі</option></select></div>
+    </div>
+    <div class="table-wrap"><table class="teacher-table"><thead><tr><th>Оқушы</th><th>Сынып</th><th>Бөлім</th><th>Дұрыс жауап</th><th>Нәтиже</th><th>Деңгей</th><th>Күні</th></tr></thead><tbody id="teacherRows"><tr><td colspan="7" class="empty-state">Әзірге нәтиже жоқ.</td></tr></tbody></table></div>
+    <p class="small muted" style="margin-bottom:0">Ескерту: нәтижелер осы браузердің localStorage жадында сақталады. Басқа құрылғыдағы деректер автоматты түрде біріктірілмейді.</p>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="card">
+    <div class="eyebrow">Жобаның сипаттамасы</div><h2>Жобаның мақсаты</h2>
+    <p>Жасанды интеллект тәсілдерін пайдалану арқылы физика пәнінен оқушылардың білім деңгейіне сәйкес тапсырмалар ұсынатын, оқу жетістігін бағалайтын және жеке ұсыныс беретін цифрлық жүйе әзірлеу.</p>
+    <h3>Жүйе қалай жұмыс істейді?</h3>
+    <ol><li>Оқушы аты-жөнін, сыныбын және физика бөлімін таңдайды.</li><li>Диагностикалық тапсырмалар арқылы бастапқы білім деңгейі анықталады.</li><li>Жүйе А, В немесе С деңгейіндегі тапсырмаларды ұсынады.</li><li>Әр жауаптан кейін ұпай есептеліп, келесі тапсырманың күрделілігі бейімделеді.</li><li>Қорытындыда білім деңгейі, нәтиже және ұсыныс көрсетіледі.</li></ol>
+    <h3>Деңгейлерді анықтау алгоритмі</h3>
+    <ul><li><span class="level a">А деңгейі</span> 0–49% — негізгі ұғымдар мен қарапайым есептер.</li><li><span class="level b">В деңгейі</span> 50–79% — формуланы қолдану және бірнеше қадамды есептер.</li><li><span class="level c">С деңгейі</span> 80–100% — күрделі есептер мен физикалық талдау.</li></ul>
+    <p class="small muted">Бұл демонстрациялық оқу сайты. Қазіргі нұсқада сыртқы генеративті AI API қосылмаған: бейімдеу алгоритмі JavaScript арқылы жергілікті орындалады. Нақты AI моделін қосу үшін серверлік бөлік пен API кілті қажет.</p>
+  </div>
+</section>
+</main>
+<div class="footer">FIZIKA AI · Деңгейлік және сараланған тапсырмалар жүйесі</div>
+<script>
+const banks={
+mechanics:[
+{l:1,q:"Дене 5 секундта 20 м жол жүрді. Оның орташа жылдамдығын анықта.",o:["2 м/с","4 м/с","5 м/с","10 м/с"],a:1,e:"Берілгені: s=20 м, t=5 с. Формула: v=s/t. Есептеу: v=20/5=4 м/с."},
+{l:1,q:"Массасы 3 кг денеге 12 Н қорытқы күш әсер етеді. Үдеуін тап.",o:["3 м/с²","4 м/с²","9 м/с²","36 м/с²"],a:1,e:"Ньютонның екінші заңы: a=F/m=12/3=4 м/с²."},
+{l:2,q:"Автомобиль 10 м/с жылдамдықтан 20 м/с жылдамдыққа дейін 5 с ішінде үдеді. Үдеуін анықта.",o:["1 м/с²","2 м/с²","5 м/с²","6 м/с²"],a:1,e:"a=(v−v₀)/t=(20−10)/5=2 м/с²."},
+{l:2,q:"Массасы 1200 кг автомобиль 0-ден 15 м/с жылдамдыққа 10 с-та жетті. Қозғалтқыштың орташа қорытқы күшін тап.",o:["900 Н","1200 Н","1800 Н","2400 Н"],a:2,e:"Алдымен a=Δv/t=15/10=1,5 м/с². Содан кейін F=ma=1200·1,5=1800 Н."},
+{l:3,q:"Массасы 2 кг дене тыныштықтан 3 м/с² үдеумен 4 с қозғалды. Соңғы жылдамдығы мен жүрген жолын анықта.",o:["v=12 м/с, s=24 м","v=7 м/с, s=14 м","v=12 м/с, s=48 м","v=6 м/с, s=24 м"],a:0,e:"v=v₀+at=0+3·4=12 м/с. s=v₀t+at²/2=0+3·16/2=24 м."},
+{l:3,q:"Массасы 5 кг дене горизонталь бетте 30 Н күшпен тартылды. Үйкеліс күші 10 Н. Дене тыныштықтан 4 с қозғалғанда қанша жол жүреді?",o:["16 м","24 м","32 м","40 м"],a:2,e:"Қорытқы күш Fқ=30−10=20 Н. Үдеу a=Fқ/m=20/5=4 м/с². Жол s=at²/2=4·16/2=32 м."},
+{"l": 1, "q": "Массасы 6 кг дененің ауырлық күші қандай? (g=10 м/с²)", "o": ["6 Н", "16 Н", "60 Н", "600 Н"], "a": 2, "e": "P=mg=6·10=60 Н."},
+{"l": 1, "q": "Дене 3 м/с тұрақты жылдамдықпен 8 с қозғалды. Жүрген жолын тап.", "o": ["11 м", "24 м", "32 м", "48 м"], "a": 1, "e": "s=vt=3·8=24 м."},
+{"l": 2, "q": "Дене 4 м/с бастапқы жылдамдықпен қозғалып, 3 м/с² үдеумен 6 с жүрді. Соңғы жылдамдығы қандай?", "o": ["18 м/с", "20 м/с", "22 м/с", "24 м/с"], "a": 2, "e": "v=v₀+at=4+3·6=22 м/с."},
+{"l": 2, "q": "Массасы 800 кг көлікке 1600 Н тарту күші, ал 400 Н кедергі күші әсер етеді. Үдеуін тап.", "o": ["1,0 м/с²", "1,5 м/с²", "2,0 м/с²", "2,5 м/с²"], "a": 1, "e": "Fқ=1600−400=1200 Н. a=Fқ/m=1200/800=1,5 м/с²."},
+{"l": 3, "q": "Массасы 0,5 кг доп 20 м/с жылдамдықпен қабырғаға соғылып, қарама-қарсы бағытта 12 м/с жылдамдықпен кері серпілді. Импульс өзгерісінің модулін тап.", "o": ["4 кг·м/с", "6 кг·м/с", "10 кг·м/с", "16 кг·м/с"], "a": 3, "e": "Δp=m|v₂−v₁|=0,5·|−12−20|=16 кг·м/с."},
+{"l": 3, "q": "Массасы 2 кг дене 5 м биіктіктен еркін құлайды. Ауа кедергісін елемей, жерге соғылар алдындағы жылдамдығын тап (g=10 м/с²).", "o": ["5 м/с", "10 м/с", "15 м/с", "20 м/с"], "a": 1, "e": "mgh=mv²/2. v=√(2gh)=√(2·10·5)=10 м/с."}
+],
+electric:[
+{l:1,q:"Кедергісі 6 Ом өткізгіштен 2 А ток өтеді. Кернеуді анықта.",o:["3 В","8 В","12 В","24 В"],a:2,e:"Ом заңы: U=IR=2·6=12 В."},
+{l:1,q:"Электр шамы 220 В кернеуге қосылғанда 0,5 А ток тұтынады. Шамның кедергісі қандай?",o:["110 Ом","220 Ом","440 Ом","550 Ом"],a:2,e:"R=U/I=220/0,5=440 Ом."},
+{l:2,q:"Кедергісі 4 Ом және 8 Ом екі резистор тізбектей жалғанып, 24 В кернеуге қосылды. Тізбектегі ток күшін тап.",o:["1 А","2 А","3 А","6 А"],a:1,e:"Тізбектей жалғауда Rжалпы=4+8=12 Ом. I=U/R=24/12=2 А."},
+{l:2,q:"Электр құрылғысы 220 В кернеуде 2 А токпен жұмыс істейді. Оның қуатын есепте.",o:["110 Вт","220 Вт","440 Вт","880 Вт"],a:2,e:"Электр қуаты P=UI=220·2=440 Вт."},
+{l:3,q:"12 В батареяға 3 Ом және 6 Ом резисторлар параллель жалғанған. Жалпы кедергіні және тізбектегі жалпы токты тап.",o:["R=2 Ом, I=6 А","R=3 Ом, I=4 А","R=9 Ом, I=1,3 А","R=4,5 Ом, I=2,7 А"],a:0,e:"Параллель жалғау: 1/R=1/3+1/6=1/2, демек R=2 Ом. Жалпы ток I=U/R=12/2=6 А."},
+{l:3,q:"Қуаты 1,5 кВт электр жылытқышы 220 В желіге қосылып, 20 минут жұмыс істеді. Тұтынған энергиясын кВт·сағ және джоульмен есепте.",o:["0,25 кВт·сағ; 0,9 МДж","0,5 кВт·сағ; 1,8 МДж","1,5 кВт·сағ; 5,4 МДж","3 кВт·сағ; 10,8 МДж"],a:1,e:"t=20/60=1/3 сағ. E=Pt=1,5·1/3=0,5 кВт·сағ. Джоульмен: 0,5·3,6·10⁶=1,8·10⁶ Дж=1,8 МДж."},
+{"l": 1, "q": "Электр тогының жұмысы қандай бірлікпен өлшенеді?", "o": ["Ватт", "Джоуль", "Ампер", "Ом"], "a": 1, "e": "Электр тогының жұмысы джоульмен (Дж) өлшенеді."},
+{"l": 1, "q": "Өткізгіштің кедергісі 10 Ом, ток күші 0,3 А. Кернеуді анықта.", "o": ["0,03 В", "3 В", "10,3 В", "30 В"], "a": 1, "e": "U=IR=0,3·10=3 В."},
+{"l": 2, "q": "Электр шәйнегі 220 В кернеуде 5 А ток тұтынады. Қуаты қандай?", "o": ["44 Вт", "225 Вт", "1100 Вт", "2200 Вт"], "a": 2, "e": "P=UI=220·5=1100 Вт."},
+{"l": 2, "q": "Кедергісі 5 Ом өткізгіштен 2 А ток 3 минут өтті. Токтың жұмысын есепте.", "o": ["180 Дж", "600 Дж", "1800 Дж", "3600 Дж"], "a": 3, "e": "t=3·60=180 с. A=I²Rt=2²·5·180=3600 Дж."},
+{"l": 3, "q": "Екі резистор 6 Ом және 3 Ом параллель жалғанып, 18 В кернеуге қосылған. Әр тармақтағы токты және жалпы токты анықта.", "o": ["3 А, 6 А, 9 А", "2 А, 4 А, 6 А", "1 А, 3 А, 4 А", "6 А, 9 А, 15 А"], "a": 0, "e": "I₁=18/6=3 А, I₂=18/3=6 А. Жалпы ток I=3+6=9 А."},
+{"l": 3, "q": "Қуаты 2 кВт электр плитасы тәулігіне 1,5 сағат жұмыс істейді. 30 күндегі энергия шығынын тап.", "o": ["30 кВт·сағ", "60 кВт·сағ", "90 кВт·сағ", "120 кВт·сағ"], "a": 2, "e": "t=1,5·30=45 сағ. E=Pt=2·45=90 кВт·сағ."}
+],
+waves:[
+{l:1,q:"Маятник 10 секундта 20 толық тербеліс жасады. Тербеліс жиілігін тап.",o:["0,5 Гц","2 Гц","10 Гц","20 Гц"],a:1,e:"Жиілік ν=N/t=20/10=2 Гц."},
+{l:1,q:"Тербеліс периоды 0,25 с. Жиілігі қандай?",o:["0,25 Гц","2 Гц","4 Гц","8 Гц"],a:2,e:"ν=1/T=1/0,25=4 Гц."},
+{l:2,q:"Толқын 12 секундта 36 м қашықтыққа таралды. Жиілігі 2 Гц болса, толқын ұзындығын анықта.",o:["0,5 м","1,5 м","3 м","6 м"],a:1,e:"Алдымен v=s/t=36/12=3 м/с. Толқын ұзындығы λ=v/ν=3/2=1,5 м."},
+{l:2,q:"Дыбыс толқынының ұзындығы 0,8 м, жиілігі 425 Гц. Толқынның таралу жылдамдығын тап.",o:["340 м/с","425 м/с","531 м/с","850 м/с"],a:0,e:"v=λν=0,8·425=340 м/с."},
+{l:3,q:"Электромагниттік толқын жиілігі f=1,2·10⁸ Гц. Вакуумдағы жарық жылдамдығы 3·10⁸ м/с. Толқын ұзындығын және периодын анықта.",o:["λ=2,5 м; T≈8,3 нс","λ=3,6 м; T=12 нс","λ=0,4 м; T=4 нс","λ=2 м; T=10 нс"],a:0,e:"λ=c/ν=3·10⁸/(1,2·10⁸)=2,5 м. T=1/ν≈8,33·10⁻⁹ с=8,3 нс."},
+{l:3,q:"Толқын көзі 5 секундта 150 тербеліс жасайды. Толқын жылдамдығы 12 м/с. Бір секундтағы жиілікті, периодты және толқын ұзындығын тап.",o:["ν=30 Гц; T≈0,033 с; λ=0,4 м","ν=25 Гц; T=0,04 с; λ=0,48 м","ν=30 Гц; T=0,3 с; λ=4 м","ν=150 Гц; T≈0,0067 с; λ=0,08 м"],a:0,e:"ν=N/t=150/5=30 Гц. T=1/30≈0,033 с. λ=v/ν=12/30=0,4 м."},
+{"l": 1, "q": "Тербеліс саны 60, уақыт 20 с. Жиілікті анықта.", "o": ["0,3 Гц", "3 Гц", "20 Гц", "1200 Гц"], "a": 1, "e": "ν=N/t=60/20=3 Гц."},
+{"l": 1, "q": "Жиілігі 5 Гц тербелістің периоды қандай?", "o": ["0,1 с", "0,2 с", "2 с", "5 с"], "a": 1, "e": "T=1/ν=1/5=0,2 с."},
+{"l": 2, "q": "Толқын ұзындығы 1,5 м, таралу жылдамдығы 300 м/с. Жиілігін тап.", "o": ["20 Гц", "100 Гц", "200 Гц", "450 Гц"], "a": 2, "e": "ν=v/λ=300/1,5=200 Гц."},
+{"l": 2, "q": "Дыбыс көзі 680 Гц жиілікпен тербеледі. Дыбыстың ауадағы жылдамдығы 340 м/с болса, толқын ұзындығы қандай?", "o": ["0,25 м", "0,5 м", "2 м", "4 м"], "a": 1, "e": "λ=v/ν=340/680=0,5 м."},
+{"l": 3, "q": "Радиотолқын ұзындығы 4 м. Вакуумдағы жарық жылдамдығы 3·10⁸ м/с. Тербеліс жиілігі мен периоды қандай?", "o": ["ν=7,5·10⁷ Гц; T≈1,33·10⁻⁸ с", "ν=1,2·10⁹ Гц; T≈8,3·10⁻¹⁰ с", "ν=4·10⁷ Гц; T=2,5·10⁻⁸ с", "ν=3·10⁸ Гц; T=3,3·10⁻⁹ с"], "a": 0, "e": "ν=c/λ=3·10⁸/4=7,5·10⁷ Гц. T=1/ν≈1,33·10⁻⁸ с."},
+{"l": 3, "q": "Толқын 2 минутта 900 тербеліс жасады. Толқын жылдамдығы 15 м/с. Периодын және толқын ұзындығын тап.", "o": ["T≈0,133 с; λ=2 м", "T=7,5 с; λ=112,5 м", "T=0,2 с; λ=3 м", "T=0,5 с; λ=7,5 м"], "a": 0, "e": "t=120 с. ν=900/120=7,5 Гц. T=1/7,5≈0,133 с. λ=15/7,5=2 м."}
+],
+optics:[
+{l:1,q:"Жарық сәулесінің түсу бұрышы 40° болса, шағылу бұрышы неге тең?",o:["20°","40°","50°","80°"],a:1,e:"Шағылу заңына сәйкес түсу бұрышы шағылу бұрышына тең: 40°."},
+{l:1,q:"Жинағыш линзаның фокус аралығы 0,5 м. Оптикалық күшін анықта.",o:["0,5 дптр","1 дптр","2 дптр","5 дптр"],a:2,e:"D=1/F=1/0,5=2 дптр."},
+{l:2,q:"Нәрсе жинағыш линзадан 30 см қашықтықта, ал кескін 60 см қашықтықта пайда болды. Фокус аралығын тап.",o:["10 см","15 см","20 см","30 см"],a:2,e:"1/F=1/d+1/f=1/30+1/60=3/60=1/20. Сондықтан F=20 см."},
+{l:2,q:"Жарық ауадан шыныға өтеді. Ауадағы түсу бұрышы 45°, шынының сыну көрсеткіші 1,414. Сыну бұрышы шамамен қандай? (sin45°=0,707)",o:["15°","30°","45°","60°"],a:1,e:"Снелль заңы: n₁sinα=n₂sinβ. sinβ=0,707/1,414=0,5, демек β=30°."},
+{l:3,q:"Жинағыш линзаның фокус аралығы 12 см. Нәрсе линзадан 18 см қашықтықта орналасқан. Кескінге дейінгі қашықтық пен үлкейту модулін тап.",o:["36 см және 2","24 см және 1,5","18 см және 1","12 см және 0,5"],a:0,e:"1/f=1/d+1/b. 1/12=1/18+1/b, сондықтан 1/b=1/36 және b=36 см. Үлкейту Γ=b/d=36/18=2."},
+{l:3,q:"Линзаның оптикалық күші +4 дптр. Нәрсе линзадан 0,375 м жерде орналасқан. Кескіннің линзадан қашықтығын анықта.",o:["0,25 м","0,50 м","0,75 м","1,0 м"],a:2,e:"F=1/D=1/4=0,25 м. Линза формуласы: 1/F=1/d+1/b. 4=1/0,375+1/b=2,667+1/b. 1/b=1,333, b=0,75 м. Дұрыс жауап нұсқасы 0,75 м."},
+{"l": 1, "q": "Жарық сәулесі жазық айнаға нормаль бойымен түседі. Шағылу бұрышы неге тең?", "o": ["0°", "30°", "45°", "90°"], "a": 0, "e": "Нормаль бойымен түскен сәуленің түсу бұрышы 0°, шағылу бұрышы да 0°."},
+{"l": 1, "q": "Фокус аралығы 25 см жинағыш линзаның оптикалық күші қандай?", "o": ["0,25 дптр", "2 дптр", "4 дптр", "25 дптр"], "a": 2, "e": "F=25 см=0,25 м. D=1/F=4 дптр."},
+{"l": 2, "q": "Нәрсе линзадан 40 см, ал кескін 40 см қашықтықта орналасқан. Линзаның фокус аралығын тап.", "o": ["10 см", "20 см", "40 см", "80 см"], "a": 1, "e": "1/F=1/40+1/40=1/20. F=20 см."},
+{"l": 2, "q": "Сәуле ауадан мөлдір ортаға 30° бұрышпен түсіп, 19,5° бұрышпен сынады. Сыну көрсеткішін жуықтап анықта (sin30°=0,5; sin19,5°≈0,333).", "o": ["1,0", "1,25", "1,5", "2,0"], "a": 2, "e": "n=sinα/sinβ=0,5/0,333≈1,5."},
+{"l": 3, "q": "Жинағыш линзаның фокус аралығы 10 см. Нәрсе линзадан 15 см жерде. Кескіннің қашықтығын және сызықтық үлкейтуін тап.", "o": ["30 см және 2", "15 см және 1", "10 см және 0,5", "20 см және 1,5"], "a": 0, "e": "1/F=1/d+1/b. 1/10=1/15+1/b, b=30 см. Үлкейту Γ=b/d=30/15=2."},
+{"l": 3, "q": "Оптикалық күші −2 дптр линзаның фокус аралығы қандай және ол қандай линза?", "o": ["−0,5 м, шашыратқыш", "+0,5 м, жинағыш", "−2 м, шашыратқыш", "+2 м, жинағыш"], "a": 0, "e": "F=1/D=1/(−2)=−0,5 м. Теріс оптикалық күш шашыратқыш линзаға сәйкес келеді."}
+]};
+let topic="mechanics",student="",grade="9-сынып",questions=[],idx=0,score=0,answered=false,correct=0,level=1,diagnostic=true,history=JSON.parse(localStorage.getItem("fizikaAIHistory")||"[]");
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="results")renderResults();if(id==="teacher")renderTeacher();if(id==="profile")renderProfile();}
+
+const savedProfile=JSON.parse(localStorage.getItem("fizikaAIProfile")||"{}");
+if(savedProfile.name&&$("studentName"))$("studentName").value=savedProfile.name;
+if(savedProfile.grade&&$("grade"))$("grade").value=savedProfile.grade;
+
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("#homeTopics .topic").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#homeTopics .topic").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");topic=b.dataset.topic;}));
+function levelName(n){return n===1?"А деңгейі":n===2?"В деңгейі":"С деңгейі";}
+function start(){student=$("studentName").value.trim()||"Оқушы";grade=$("grade").value;localStorage.setItem("fizikaAIProfile",JSON.stringify({name:student,grade}));questions=banks[topic].map((q,i)=>({...q,id:i,used:false}));idx=0;score=0;correct=0;level=1;diagnostic=false;showPage("learn");$("quizTitle").textContent="Деңгейлік бейімделмелі тапсырмалар";$("studentLine").textContent=student+" · "+grade;$("levelBadge").textContent="Диагностика";renderQuestion();}
+function renderQuestion(){answered=false;let available=questions.filter(q=>!q.used);let q=available.sort((a,b)=>Math.abs(a.l-level)-Math.abs(b.l-level))[0];if(!q){finish();return;}q.used=true;currentQuestion=q;$("stepLabel").textContent=(idx+1)+" / "+questions.length+" тапсырма";$("scoreLabel").textContent="Ұпай: "+score;$("progressBar").style.width=(idx/questions.length*100)+"%";$("questionText").textContent=q.q;$("hintText").textContent="Тапсырма күрделілігі: "+levelName(q.l)+". Жауап беріп, түсіндірмені оқы.";$("options").innerHTML=q.o.map((o,i)=>`<label class="option"><input type="radio" name="answer" value="${i}">${o}</label>`).join("");$("feedback").className="feedback hidden";$("feedback").textContent="";$("checkBtn").classList.remove("hidden");$("nextBtn").classList.add("hidden");$("hintText").textContent="Бір дұрыс жауапты таңда.";$("levelBadge").textContent=levelName(level);}
+function updateAdaptive(correctAnswer){if(correctAnswer){level=Math.min(3,level+1);}else{level=Math.max(1,level-1);} }
+$("checkBtn").addEventListener("click",()=>{if(answered)return;const selected=document.querySelector('input[name="answer"]:checked');if(!selected){$("hintText").textContent="Алдымен жауап нұсқасын таңда.";return;}answered=true;const q=currentQuestion,ok=Number(selected.value)===q.a;if(ok){score+=10;correct++;}document.querySelectorAll(".option").forEach((el,i)=>{el.querySelector("input").disabled=true;if(i===q.a)el.classList.add("correct");else if(i===Number(selected.value))el.classList.add("wrong");});$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").innerHTML=(ok?"✓ Дұрыс жауап! +10 ұпай. ":"✕ Дұрыс емес. ")+q.e;$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("hintText").textContent=ok?"Жарайсың! Келесі тапсырмаға өт.":"Түсіндірмені оқып, келесі тапсырмаға өт.";updateAdaptive(ok);$("scoreLabel").textContent="Ұпай: "+score;});
+$("nextBtn").addEventListener("click",()=>{idx++;if(idx>=questions.length){finish();return;}if(!diagnostic){ // Adapt difficulty by choosing a question close to current level
+ let candidates=questions.filter(q=>q.l===level&&!q.used);if(!candidates.length)candidates=questions.filter(q=>!q.used); 
+ // keep a deterministic sequence while displaying the adaptive level badge
+}
+renderQuestion();});
+function finish(){const pct=Math.round(correct/questions.length*100);let finalLevel=pct<50?1:pct<80?2:3;let advice=pct<50?"Негізгі анықтамалар мен формулаларды қайтала. Алдымен А деңгейіндегі қарапайым есептерді көбірек орында.":pct<80?"Негізгі білім қалыптасқан. Формулаларды есептерде қолдануға және В деңгейіндегі тапсырмаларға көңіл бөл.":"Тақырыпты жақсы меңгергенсің. Күрделі С деңгейіндегі есептер мен зерттеушілік тапсырмаларды орында.";
+$("progressBar").style.width="100%";$("questionText").textContent="Тест аяқталды!";$("options").innerHTML=`<div class="card" style="text-align:center"><div class="result-number">${pct}%</div><strong>${correct} / ${questions.length} дұрыс жауап</strong><p>Ұпай: ${score} / ${questions.length*10}</p><span class="level ${finalLevel===1?"a":finalLevel===2?"b":"c"}">${levelName(finalLevel)}</span></div>`;$("feedback").className="feedback good";$("feedback").textContent=advice;$("checkBtn").classList.add("hidden");$("nextBtn").classList.add("hidden");$("stepLabel").textContent="Қорытынды нәтиже";$("hintText").textContent="Нәтижең сақталды.";
+const item={name:student,grade,topic:topicName(topic),date:new Date().toLocaleString("kk-KZ"),pct,correct,total:questions.length,level:levelName(finalLevel),advice};history.unshift(item);history=history.slice(0,200);localStorage.setItem("fizikaAIHistory",JSON.stringify(history));renderResults();}
+function topicName(t){return {mechanics:"Механика",electric:"Электр құбылыстары",waves:"Тербелістер мен толқындар",optics:"Оптика"}[t];}
+function renderResults(){const h=history[0];if(!h)return;$("lastScore").textContent=h.pct+"%";$("lastCorrect").textContent=h.correct+"/"+h.total;$("lastLevel").textContent=h.level;$("recommendation").textContent=h.name+": "+h.advice;$("history").innerHTML=history.map(x=>`<div style="padding:10px 0;border-bottom:1px solid #e2e8f0"><strong>${x.name}</strong> · ${x.topic}<br><span class="small muted">${x.date} · ${x.pct}% · ${x.level}</span></div>`).join("");}
+
+function renderTeacher(){
+  const all=history.slice();
+  const gradeFilter=$("filterGrade")?.value||"", topicFilter=$("filterTopic")?.value||"", levelFilter=$("filterLevel")?.value||"";
+  const filtered=all.filter(x=>(!gradeFilter||x.grade===gradeFilter)&&(!topicFilter||x.topic===topicFilter)&&(!levelFilter||x.level===levelFilter));
+  const avg=all.length?Math.round(all.reduce((s,x)=>s+Number(x.pct||0),0)/all.length):0;
+  $("tAttempts").textContent=all.length;
+  $("tAverage").textContent=avg+"%";
+  $("tHigh").textContent=all.filter(x=>x.level==="С деңгейі").length;
+  $("tSupport").textContent=all.filter(x=>Number(x.pct)<50).length;
+  $("teacherCount").textContent=filtered.length+" жазба";
+  const topics=["Механика","Электр құбылыстары","Тербелістер мен толқындар","Оптика"];
+  $("topicAnalytics").innerHTML=topics.map(t=>{
+    const arr=all.filter(x=>x.topic===t), v=arr.length?Math.round(arr.reduce((s,x)=>s+Number(x.pct||0),0)/arr.length):0;
+    return `<div class="bar-item"><span>${t}</span><div class="bar-track"><span style="width:${v}%"></span></div><strong>${v}%</strong></div>`;
+  }).join("");
+  const levels=["А деңгейі","В деңгейі","С деңгейі"];
+  $("levelAnalytics").innerHTML=levels.map(l=>{
+    const n=all.filter(x=>x.level===l).length, v=all.length?Math.round(n/all.length*100):0;
+    return `<div class="bar-item"><span>${l}</span><div class="bar-track"><span style="width:${v}%"></span></div><strong>${n}</strong></div>`;
+  }).join("");
+  $("teacherRows").innerHTML=filtered.length?filtered.map(x=>`<tr><td><strong>${escapeHTML(x.name)}</strong></td><td>${escapeHTML(x.grade)}</td><td>${escapeHTML(x.topic)}</td><td>${x.correct}/${x.total}</td><td><strong>${x.pct}%</strong></td><td>${escapeHTML(x.level)}</td><td>${escapeHTML(x.date)}</td></tr>`).join(""):'<tr><td colspan="7" class="empty-state">Таңдалған сүзгі бойынша нәтиже табылмады.</td></tr>';
+}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function exportTeacherCSV(){
+  const rows=[["Оқушы","Сынып","Бөлім","Дұрыс жауап","Барлық тапсырма","Нәтиже (%)","Деңгей","Күні"],...history.map(x=>[x.name,x.grade,x.topic, x.correct,x.total,x.pct,x.level,x.date])];
+  const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="fizika_ai_okushy_natizheleri.csv";a.click();URL.revokeObjectURL(url);
+}
+["filterGrade","filterTopic","filterLevel"].forEach(id=>$(id)?.addEventListener("change",renderTeacher));
+$("refreshTeacher")?.addEventListener("click",()=>{history=JSON.parse(localStorage.getItem("fizikaAIHistory")||"[]");renderTeacher();});
+$("exportTeacher")?.addEventListener("click",exportTeacherCSV);
+
+
+const achievementDefs=[
+ {id:"first",icon:"🚀",title:"Алғашқы қадам",desc:"Алғашқы тестті аяқта",test:h=>h.length>=1},
+ {id:"three",icon:"📚",title:"Ізденуші",desc:"3 тестті аяқта",test:h=>h.length>=3},
+ {id:"five",icon:"🔥",title:"Тұрақтылық",desc:"5 тестті аяқта",test:h=>h.length>=5},
+ {id:"eighty",icon:"⭐",title:"Үздік нәтиже",desc:"80% немесе жоғары нәтиже көрсет",test:h=>h.some(x=>Number(x.pct)>=80)},
+ {id:"perfect",icon:"🏆",title:"Мінсіздік",desc:"100% нәтиже көрсет",test:h=>h.some(x=>Number(x.pct)===100)},
+ {id:"alltopics",icon:"🌈",title:"Физика білгірі",desc:"4 бөлімнің бәрінен тест тапсыр",test:h=>new Set(h.map(x=>x.topic)).size>=4},
+ {id:"advanced",icon:"🧠",title:"Жоғары деңгей",desc:"С деңгейіне жет",test:h=>h.some(x=>x.level==="С деңгейі")}
+];
+function getMyHistory(){
+ const profile=JSON.parse(localStorage.getItem("fizikaAIProfile")||"{}");
+ const name=($("studentName")?.value||profile.name||"").trim().toLocaleLowerCase("kk-KZ");
+ return {profile,items:name?history.filter(x=>(x.name||"").trim().toLocaleLowerCase("kk-KZ")===name):[]};
+}
+function renderProfile(){
+ const {profile,items}=getMyHistory(), name=profile.name||student||$("studentName")?.value.trim()||"Оқушы", gr=profile.grade||grade||"Сынып көрсетілмеген";
+ $("profileName").textContent=name;$("profileGrade").textContent=gr;$("profileAvatar").textContent=(name[0]||"О").toLocaleUpperCase("kk-KZ");
+ const avg=items.length?Math.round(items.reduce((s,x)=>s+Number(x.pct||0),0)/items.length):0;
+ $("profileTests").textContent=items.length;$("profileAverage").textContent=avg+"%";$("profilePoints").textContent=items.reduce((s,x)=>s+Number(x.correct||0)*10,0);
+ const topics=["Механика","Электр құбылыстары","Тербелістер мен толқындар","Оптика"];
+ $("profileTopics").innerHTML=topics.map(t=>{const a=items.filter(x=>x.topic===t),v=a.length?Math.round(a.reduce((s,x)=>s+Number(x.pct||0),0)/a.length):0;return `<div class="profile-topic"><span>${t}</span><div class="bar-track" style="flex:1"><span style="width:${v}%"></span></div><strong>${a.length?v+"%":"—"}</strong></div>`}).join("");
+ const last=items[0];$("profileLatest").innerHTML=last?`<div class="result-number">${last.pct}%</div><strong>${escapeHTML(last.topic)}</strong><p>${last.correct}/${last.total} дұрыс жауап · ${escapeHTML(last.level)}</p><p class="small muted">${escapeHTML(last.date)}</p>`:'<p class="muted">Әзірге нәтиже тіркелмеген. Тест тапсырып, жетістіктеріңді осында көр.</p>';
+ $("profileAchievements").innerHTML=achievementDefs.map(a=>{const earned=a.test(items);return `<div class="achievement ${earned?"":"locked"}"><div class="medal">${a.icon}</div><strong>${a.title}</strong><small>${earned?"Ашылды ✓":a.desc}</small></div>`}).join("");
+}
+function addChatBubble(text,type){
+ const node=document.createElement("div");node.className="chat-bubble "+type;node.textContent=text;$("assistantChat").appendChild(node);$("assistantChat").scrollTop=$("assistantChat").scrollHeight;
+}
+function physicsTutorReply(question){
+ const q=question.toLocaleLowerCase("kk-KZ");
+ const kb=[
+  {keys:["ньютон","күш","үдеу"],title:"Ньютонның екінші заңы",body:"Ньютонның екінші заңы денеге әсер ететін қорытқы күш пен үдеудің байланысын сипаттайды.\nФормула: F = ma.\nМұнда F — қорытқы күш (Н), m — масса (кг), a — үдеу (м/с²).\nШығару реті: 1) Берілген шамаларды жаз. 2) Қажет болса, күштерді қосып қорытқы күшті тап. 3) a = F/m формуласын қолдан."},
+  {keys:["ом заңы","ток","кедергі","кернеу"],title:"Ом заңы",body:"Тізбек бөлігіндегі ток күші кернеуге тура, кедергіге кері пропорционал.\nФормула: I = U/R.\nI — ток күші (А), U — кернеу (В), R — кедергі (Ом).\nҚосымша түрлері: U = IR және R = U/I."},
+  {keys:["толқын","жиілік","толқын ұзындығы"],title:"Толқын теңдеуі",body:"Толқын жылдамдығы жиілік пен толқын ұзындығының көбейтіндісіне тең.\nФормула: v = λf.\nλ — толқын ұзындығы (м), f — жиілік (Гц), v — таралу жылдамдығы (м/с).\nЖиілік артса, ортадағы толқын жылдамдығы тұрақты болғанда толқын ұзындығы кемиді."},
+  {keys:["линза","оптика","фокус","оптикалық күш"],title:"Жұқа линза формуласы",body:"Жұқа линза үшін: 1/F = 1/d + 1/f.\nF — фокус аралығы, d — нәрседен линзаға дейінгі қашықтық, f — кескінге дейінгі қашықтық.\nОптикалық күш: D = 1/F (F метрмен өлшенеді), өлшем бірлігі — диоптрия."},
+  {keys:["жылдамдық","жол","уақыт"],title:"Бірқалыпты қозғалыс",body:"Бірқалыпты қозғалыста жылдамдық тұрақты болады.\nФормула: v = s/t.\nЖол: s = vt. Уақыт: t = s/v.\nӨлшем бірліктерін SI жүйесіне келтір: метр, секунд, м/с."},
+  {keys:["энергия","жұмыс","қуат"],title:"Жұмыс, энергия және қуат",body:"Механикалық жұмыс: A = Fs (күш орын ауыстыру бағытымен бағыттас болғанда).\nҚуат: P = A/t.\nКинетикалық энергия: Eₖ = mv²/2.\nПотенциалдық энергия: Eₚ = mgh."},
+  {keys:["тербеліс","период"],title:"Тербелмелі қозғалыс",body:"Период — бір толық тербеліске кеткен уақыт: T = t/N.\nЖиілік: f = N/t = 1/T.\nПериод секундпен, жиілік герцпен өлшенеді."}
+ ];
+ const found=kb.find(x=>x.keys.some(k=>q.includes(k)));
+ // Handle simple numeric Newton's second law word problems
+ const nums=(q.match(/-?\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(",",".")));
+ if((q.includes("масс")||q.includes("кг"))&&(q.includes("н")||q.includes("күш"))&&nums.length>=2){
+   const m=nums.find(n=>n>0&&n<10000), f=nums.find(n=>n>0&&n!==m);
+   if(m&&f){return `Есепті шығару:\nБерілгені: m = ${m} кг, F = ${f} Н.\nТабу керек: a — ?\nФормула: F = ma, осыдан a = F/m.\nЕсептеу: a = ${f}/${m} = ${(f/m).toLocaleString("kk-KZ",{maximumFractionDigits:3})} м/с².\nЖауабы: ${(f/m).toLocaleString("kk-KZ",{maximumFractionDigits:3})} м/с².\nЕскерту: бұл есепте көрсетілген күш қорытқы күш деп алынды.`;}
+ }
+ if(found)return found.title+"\n\n"+found.body+"\n\nҚаласаң, осы формуламен берілген сандары бар есепті жібер — қадамдап шығарып беремін.";
+ if(q.includes("формула"))return "Қай бөлімнің формуласын іздеп тұрсың?\nМеханика: v=s/t, a=Δv/t, F=ma.\nЭлектр: I=U/R, P=UI, A=UIt.\nТербелістер: T=t/N, f=1/T.\nОптика: 1/F=1/d+1/f.";
+ return "Сұрағыңды нақтырақ жаза аласың ба? Мысалы, «Массасы 2 кг денеге 10 Н күш әсер етеді, үдеуді тап» немесе «Ом заңын мысалмен түсіндір». Мен механика, электр құбылыстары, тербелістер мен толқындар және оптика тақырыптары бойынша көмектесемін.";
+}
+const tutorConversation=[];
+$("assistantForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const input=$("assistantInput"),q=input.value.trim(),send=$("assistantSend");
+ if(!q)return;
+ addChatBubble(q,"user");input.value="";
+ tutorConversation.push({role:"user",content:q});
+ if(send)send.disabled=true;
+ const waiting=addChatBubble("Жауап дайындалып жатыр...","bot");
+ try{
+   const response=await fetch("/api/physics-tutor",{
+     method:"POST",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({question:q,history:tutorConversation.slice(-10,-1)})
+   });
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||`Сервер қатесі (${response.status})`);
+   if(!data.answer)throw new Error("AI бос жауап қайтарды. Қайталап көр.");
+   waiting.textContent=data.answer;
+   tutorConversation.push({role:"assistant",content:data.answer});
+ }catch(err){
+   waiting.textContent="AI көмекшісіне қосылу мүмкін болмады: "+err.message+"\n\nСайт серверде жарияланғанын және OPENAI_API_KEY параметрі енгізілгенін тексер.";
+ }
+ if(send)send.disabled=false;
+});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("assistantInput").value=b.dataset.prompt;$("assistantForm").requestSubmit();}));
+
+$("startBtn").addEventListener("click",start);$("againBtn").addEventListener("click",()=>{showPage("home");});$("clearHistory").addEventListener("click",()=>{if(confirm("Барлық сақталған нәтижелерді өшіресіз бе?")){history=[];localStorage.removeItem("fizikaAIHistory");$("lastScore").textContent="—";$("lastCorrect").textContent="—";$("lastLevel").textContent="—";$("recommendation").textContent="Тестті аяқтағаннан кейін ұсыныс осында шығады.";$("history").textContent="Әзірге нәтиже жоқ.";}});renderResults();
+</script>
+</body></html>

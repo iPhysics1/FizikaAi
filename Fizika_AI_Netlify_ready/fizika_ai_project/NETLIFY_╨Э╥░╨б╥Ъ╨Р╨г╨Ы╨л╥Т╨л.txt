@@ -1,0 +1,37 @@
+FIZIKA AI — NETLIFY АРҚЫЛЫ ЖАРИЯЛАУ
+
+Бұл архив Netlify үшін арнайы дайындалған. Сайт файлдары public/ ішінде,
+ал қауіпсіз AI сервері netlify/functions/physics-tutor.mjs ішінде орналасқан.
+
+1) GitHub.com сайтына кіріп, аккаунтыңызға кіріңіз.
+2) New repository → жаңа репозиторий жасаңыз (мысалы, fizika-ai-netlify).
+3) ZIP архивті компьютерге шығарыңыз. Ішіндегі барлық файлдар мен бумаларды
+   (public, netlify, netlify.toml және т.б.) GitHub репозиторийінің түбіріне жүктеңіз.
+4) Netlify.com сайтына кіріп, Sign up / Log in → Add new project → Import an existing project таңдаңыз.
+5) GitHub-ты байланыстырып, fizika-ai-netlify репозиторийін таңдаңыз.
+6) Build settings:
+   - Build command: бос қалдырыңыз
+   - Publish directory: public
+   - Functions directory: netlify/functions (netlify.toml өзі баптайды)
+   Deploy басыңыз.
+7) Netlify жобасы ашылған соң: Project configuration → Environment variables бөліміне кіріңіз.
+8) Add a variable:
+   Key: OPENAI_API_KEY
+   Value: OpenAI платформасынан алған құпия кілтіңіз
+   Сақтаңыз.
+9) Қажет болса екінші айнымалы қосыңыз:
+   Key: OPENAI_MODEL
+   Value: gpt-6.2-sol
+10) Deploys бөліміне кіріп, Trigger deploy → Deploy site басыңыз.
+11) Netlify берген https://....netlify.app сілтемесін ашып, AI көмекшісіне физика сұрағын қойып тексеріңіз.
+
+ҚАУІПСІЗДІК ЖӘНЕ ТӨЛЕМ:
+- API кілтін index.html-ге, GitHub-қа немесе басқа ашық жерге салмаңыз.
+- Кілт тек Netlify Environment Variables ішінде тұруы керек.
+- API қолдану ChatGPT жазылымынан бөлек төленуі мүмкін. OpenAI API billing бөлімін тексеріңіз.
+- OPENAI_API_KEY өзгертілгеннен кейін жаңа deploy жасау қажет.
+
+ЕСКЕРТУ:
+Оқушы нәтижелері қазіргі сайтта браузердің localStorage жадында сақталады.
+Сондықтан әр оқушы өз нәтижесін өз құрылғысында көреді. Барлық оқушының нәтижесін
+мұғалім ортақ панельден көру үшін кейін ортақ дерекқорды қосу қажет.

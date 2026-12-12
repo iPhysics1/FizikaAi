@@ -1,0 +1,12 @@
+{
+  "name": "fizika-ai-netlify",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Fizika AI website with secure Netlify Function proxy",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
