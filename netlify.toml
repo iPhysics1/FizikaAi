@@ -1,0 +1,15 @@
+# The site lives in a nested folder; point Netlify at it.
+# Static site (plain HTML) with no build step, plus one Netlify Function.
+[build]
+  base = "Fizika_AI_Netlify_ready/fizika_ai_project"
+  publish = "public"
+  functions = "netlify/functions"
+  command = "echo 'No build step: static site'"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/physics-tutor"
+  to = "/.netlify/functions/physics-tutor"
+  status = 200
