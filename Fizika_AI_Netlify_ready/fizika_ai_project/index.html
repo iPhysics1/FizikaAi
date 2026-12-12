@@ -434,7 +434,7 @@ $("assistantForm")?.addEventListener("submit",async e=>{
  if(send)send.disabled=true;
  const waiting=addChatBubble("Жауап дайындалып жатыр...","bot");
  try{
-   const response=await fetch("/api/physics-tutor",{
+   const response=await fetch("/.netlify/functions/physics-tutor", {
      method:"POST",headers:{"Content-Type":"application/json"},
      body:JSON.stringify({question:q,history:tutorConversation.slice(-10,-1)})
    });
